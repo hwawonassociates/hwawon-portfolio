@@ -2,6 +2,7 @@
 <html lang="ko" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <meta name="naver-site-verification" content="5e4cc2052c9eea57579e84fe99f1f3adc8f34a81" />
 
@@ -12,7 +13,10 @@
   <meta property="og:site_name" content="화원조경기술사사무소">
   <meta property="og:title" content="화원조경기술사사무소 - 서울 금천구 조경 전문가">
   <meta property="og:description" content="서울 금천구 소재 화원조경기술사사무소. 공간을 장소로 만드는 조경기술사사무소. 조경 계획, 설계, 인허가 및 감리 전문.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/hwalogo.png">
+  <meta property="og:image" content="https://hwawon.pro/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://hwawon.pro/">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,8 +72,8 @@
         }
         .header-blur { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
         .card-img-container { background-color: #EAEADE; transition: transform 0.4s ease; }
-        .card:hover .card-img-container { transform: scale(1.05); }
-        .card:hover .card-title { color: var(--peacock-green); }
+        
+        
         .footer-logo { filter: invert(1) brightness(1.5); }
         #mobile-menu { transform-origin: top; animation: slideDown 0.3s ease-out forwards; }
         @keyframes slideDown { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
@@ -336,27 +340,47 @@
 .bg-gray-100{background-color:#f3f4f6}
 @media(min-width:768px){.md\:p-12{padding:3rem}}
     @media(min-width:1024px){.lg\:whitespace-nowrap{white-space:nowrap}}
-    </style>
+    
+/* 한글이 단어 중간에서 끊기지 않게 */
+body{word-break:keep-all;overflow-wrap:break-word}
+.flex-wrap{flex-wrap:wrap}
+.gap-3.flex-wrap{row-gap:0}
+@media(max-width:1023px){.md\:whitespace-nowrap{white-space:normal}}
+.nav-link{white-space:nowrap}
+@media(min-width:768px) and (max-width:1023px){header nav.space-x-8>*+*{margin-left:1rem}header nav{font-size:.9rem}header .container{padding-left:1rem;padding-right:1rem}header .container>a{flex:0 1 auto;min-width:0}}
+
+.map-links{display:flex;justify-content:center;gap:8px 28px;margin-top:14px}
+.map-links a{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 2px;color:#555;font-size:.95rem;transition:color .2s}
+.map-links .mark{flex:none;width:28px;height:auto;transition:transform .3s ease}
+.map-links a:hover,.map-links a:focus-visible{color:#0A4F44}
+.map-links a:hover .mark{transform:translateY(-3px)}
+/* 폰: 첫 화면은 큰 '화원' 글자가 있으니 위쪽 로고를 숨기고, 내리면 크게 보여줌 */
+.logo-m{display:none}
+@media(max-width:767px){html{scroll-padding-top:76px}.logo-pc{display:none}.logo-m{display:block;width:min(235px,62vw);height:auto}#header .container{padding-top:10px;padding-bottom:10px;min-height:68px}
+.logo-link{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}#header.past-name .logo-link{opacity:1;visibility:visible}}
+/* 내리면 위쪽 띠가 얇아짐. 줄어든 만큼 아래 여백을 채워 본문이 튀지 않게 */
+@media(min-width:768px){html{scroll-padding-top:128px}#header.compact img{height:6rem}#header.compact{margin-bottom:2rem}}
+@media(min-width:1024px){#header.compact{margin-bottom:8rem}}
+</style>
 </head>
 <body class="bg-parchment-white">
 
     <header id="header" class="bg-parchment-white/90 sticky top-0 z-50 transition-all duration-300 header-blur border-b border-transparent">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#hero" class="group">
-                <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/hwaleft.png" alt="화원 조경기술사사무소 로고" class="h-20 md:h-32 lg:h-56 object-contain transition-all duration-300" onerror="this.outerHTML='<span class=&quot;font-serif font-bold text-2xl md:text-3xl text-peacock-green&quot;>화원</span>';">
-            </a>
+            <a href="#hero" class="group logo-link">
+                <img class="logo-m" src="img/logo-m.webp" width="900" height="170" alt="화원 조경기술사사무소 로고"><img width="1200" height="465" src="img/hwaleft.webp" alt="화원 조경기술사사무소 로고" class="logo-pc h-20 md:h-32 lg:h-56 object-contain transition-all duration-300" onerror="this.outerHTML='<span class=&quot;font-serif font-bold text-2xl md:text-3xl text-peacock-green&quot;>화원</span>';"></a>
 
-            <nav class="hidden md:flex space-x-8">
-                <a href="#about" class="nav-link font-medium" data-section="about">about</a>
-                <a href="#mission" class="nav-link font-medium" data-section="mission">values</a>
-                <a href="#philosophy" class="nav-link font-medium" data-section="philosophy">philosophy</a>
-                <a href="#services" class="nav-link font-medium" data-section="services">services</a>
-                <a href="#works" class="nav-link font-medium" data-section="works">works</a>
-                <a href="#qna" class="nav-link font-medium" data-section="qna">q&a</a>
-                <a href="#contact" class="nav-link font-medium" data-section="contact">contact</a>
+            <nav class="hidden md:flex space-x-8" aria-label="주 메뉴">
+                <a href="#about" class="nav-link font-medium" data-section="about">화원 소개</a>
+                <a href="#mission" class="nav-link font-medium" data-section="mission">설계 가치</a>
+                <a href="#philosophy" class="nav-link font-medium" data-section="philosophy">화원의 별</a>
+                <a href="#services" class="nav-link font-medium" data-section="services">전문분야</a>
+                <a href="#works" class="nav-link font-medium" data-section="works">프로젝트</a>
+                <a href="#qna" class="nav-link font-medium" data-section="qna">묻고 답하기</a>
+                <a href="#contact" class="nav-link font-medium" data-section="contact">연락처</a>
             </nav>
 
-            <button id="mobile-menu-btn" class="md:hidden text-ink-black focus:outline-none p-2">
+            <button id="mobile-menu-btn" aria-label="메뉴 열기" class="md:hidden text-ink-black focus:outline-none p-2">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -365,13 +389,13 @@
 
         <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-parchment-white/95 backdrop-blur-md border-b border-stone-gray/20 shadow-lg">
             <div class="flex flex-col items-center py-6 space-y-6">
-                <a href="#about" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">about</a>
-                <a href="#mission" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">values</a>
-                <a href="#philosophy" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">philosophy</a>
-                <a href="#services" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">services</a>
-                <a href="#works" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">works</a>
-                <a href="#qna" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">q&a</a>
-                <a href="#contact" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">contact</a>
+                <a href="#about" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">화원 소개</a>
+                <a href="#mission" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">설계 가치</a>
+                <a href="#philosophy" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">화원의 별</a>
+                <a href="#services" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">전문분야</a>
+                <a href="#works" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">프로젝트</a>
+                <a href="#qna" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">묻고 답하기</a>
+                <a href="#contact" class="mobile-nav-link text-lg font-medium text-dark-gray hover:text-peacock-green">연락처</a>
             </div>
         </div>
     </header>
@@ -449,7 +473,7 @@
                 <h2 class="font-logo text-3xl md:text-4xl font-bold text-ink-black tracking-tight">화원의 별</h2>
                 <p class="font-eng text-peacock-green mt-2">The Star of HWAWON</p>
                 <p class="mt-6 text-lg text-dark-gray">
-                    화원의 별은 두 개의 삼각형이 만나 완성됩니다. 형태·기능·감각이라는 <strong class="font-medium text-ink-black">디자인 가치(▲)</strong>와,<br class="hidden md:block">조화·아름다움·서사라는 <strong class="font-medium text-ink-black">화원의 정체성 3HWA(▽)</strong>가 포개져 하나의 별을 이룹니다.<br class="hidden md:block">그 중심에서, 공간은 비로소 장소가 됩니다.
+                    화원의 별은 두 개의 삼각형이 만나 완성됩니다. 형태·기능·감각이라는 <strong class="font-medium text-ink-black">디자인 가치(▲)</strong>와, <br class="hidden md:block">조화·아름다움·서사라는 <strong class="font-medium text-ink-black">화원의 정체성 3HWA(▽)</strong>가 포개져 하나의 별을 이룹니다. <br class="hidden md:block">그 중심에서, 공간은 비로소 장소가 됩니다.
                 </p>
             </div>
 
@@ -476,7 +500,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
                 <!-- ▲ 디자인 가치 -->
                 <div class="bg-white p-8 shadow-sm">
-                    <div class="flex items-baseline gap-3 mb-1">
+                    <div class="flex flex-wrap items-baseline gap-3 mb-1">
                         <h3 class="font-logo text-2xl font-bold text-peacock-green">▲ 디자인 가치</h3>
                         <span class="font-eng text-sm text-stone-gray">Form · Function · Sense</span>
                     </div>
@@ -498,7 +522,7 @@
                 </div>
                 <!-- ▽ 화원의 정체성 -->
                 <div class="bg-white p-8 shadow-sm">
-                    <div class="flex items-baseline gap-3 mb-1">
+                    <div class="flex flex-wrap items-baseline gap-3 mb-1">
                         <h3 class="font-logo text-2xl font-bold text-peacock-green">▽ 화원의 정체성</h3>
                         <span class="font-eng text-sm text-stone-gray">和 · 花 · 話</span>
                     </div>
@@ -524,14 +548,14 @@
             <div class="text-center max-w-3xl mx-auto mt-20">
                 <h3 class="font-logo text-3xl font-bold text-ink-black tracking-tight">화원의 별 : 견고한 우아함</h3>
                 <p class="mt-10 text-lg text-dark-gray">
-                    두 삼각형이 만나 완성된 화원의 별은, 디자인 가치와 화원의 정체성이 서로를 비추고 엮이며 만들어내는 완벽한 합일을 의미합니다. 그 조화의 정점에서,<br class="hidden md:block">화원이 추구하는 궁극의 미학 <strong class="font-medium text-ink-black">견고한 우아함</strong> <em class="font-eng not-italic md:italic text-peacock-green">Robust Elegance</em>이 탄생합니다.
+                    두 삼각형이 만나 완성된 화원의 별은, 디자인 가치와 화원의 정체성이 서로를 비추고 엮이며 만들어내는 완벽한 합일을 의미합니다. 그 조화의 정점에서, <br class="hidden md:block">화원이 추구하는 궁극의 미학 <strong class="font-medium text-ink-black">견고한 우아함</strong> <em class="font-eng not-italic md:italic text-peacock-green">Robust Elegance</em>이 탄생합니다.
                 </p>
             </div>
 
             <!-- 화원의 별 로고 (설명 문구 하단) -->
             <div class="flex justify-center mt-12">
                 <div class="w-full max-w-sm aspect-square flex items-center justify-center p-6">
-                    <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/hwalogo.png"
+                    <img width="496" height="449" loading="lazy" decoding="async" src="img/hwalogo.webp"
                          alt="화원의 별 심벌"
                          class="star-logo w-full h-full object-contain"
                          onerror="this.onerror=null;this.replaceWith(document.getElementById('star-fallback').content.cloneNode(true));">
@@ -542,7 +566,7 @@
             <!-- 사훈: 모토 서예 + 뜻풀이 -->
             <div class="text-center max-w-3xl mx-auto mt-12">
                 <div class="max-w-2xl mx-auto pt-8 border-t border-stone-gray/20">
-                    <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/motto.png"
+                    <img width="1024" height="559" loading="lazy" decoding="async" src="img/motto.webp"
                          alt="검이불루 화이불치 儉而不陋 華而不侈 서예"
                          class="mx-auto w-full max-w-[420px] h-auto object-contain"
                          style="mix-blend-mode: multiply;"
@@ -663,10 +687,10 @@
                 <p class="font-eng text-peacock-green mt-2">Selected Works</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work12.png" alt="대전구치소 신축 대상지공모형 민자투자사업" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work12.webp" alt="대전구치소 신축 대상지공모형 민자투자사업" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -674,10 +698,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2026, Complex</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work11.png" alt="우주항공청 청사 건립 임대형 민자투자사업" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work11.webp" alt="우주항공청 청사 건립 임대형 민자투자사업" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -685,10 +709,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2026, Complex</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work13.jpg" alt="구청사 앞 보훈광장 조성 실시설계" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work13.webp" alt="구청사 앞 보훈광장 조성 실시설계" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -696,10 +720,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2026, Complex</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work14.jpg" alt="신정 마을정원 환경개선사업" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work14.webp" alt="신정 마을정원 환경개선사업" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -707,10 +731,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2026, Garden</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work9.png" alt="안양천 구현전망대 정비사업" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work9.webp" alt="안양천 구현전망대 정비사업" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -718,10 +742,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2026, Waterfront</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work8.png" alt="아산 제1호 통합놀이터 조성사업" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work8.webp" alt="아산 제1호 통합놀이터 조성사업" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -729,10 +753,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2026, Playground</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work7.png" alt="망우역사문화휴식 클러스터 조성(제안서)" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work7.webp" alt="망우역사문화휴식 클러스터 조성(제안서)" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -740,10 +764,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2026, Park</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work6.png" alt="인천계양 테크노밸리 문화공원 4,5호 특화계획" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work6.webp" alt="인천계양 테크노밸리 문화공원 4,5호 특화계획" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -751,10 +775,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2025, Park</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work5.png" alt="영종 진아레히 공동주택 조경특화설계" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work5.webp" alt="영종 진아레히 공동주택 조경특화설계" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -762,10 +786,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2025, Complex</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work4.png" alt="공주시 고마강 지방정원" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work4.webp" alt="공주시 고마강 지방정원" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -773,10 +797,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2024, Garden</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work3.png" alt="금천구 오미생태공원" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1200" height="900" loading="lazy" decoding="async" src="img/work3.webp" alt="금천구 오미생태공원" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -784,10 +808,10 @@
                         <p class="text-gray-500 text-sm mt-1 font-eng">2024, Park</p>
                     </div>
                 </div>
-                <div class="card group cursor-pointer">
+                <div class="card">
                     <div class="w-full overflow-hidden rounded-sm">
                         <div class="card-img-container w-full aspect-[4/3] mb-4 flex items-center justify-center overflow-hidden">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/work2.png" alt="치악산 구룡지구 국민여가 플랫폼조성 기본계획 수립 용역" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
+                             <img width="1600" height="900" loading="lazy" decoding="async" src="img/work2.webp" alt="치악산 구룡지구 국민여가 플랫폼조성 기본계획 수립 용역" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<div class=\'w-full h-full bg-gray-200 flex items-center justify-center text-gray-400\'>Image Preparing</div>';">
                         </div>
                     </div>
                     <div>
@@ -827,10 +851,10 @@
                     <!-- 브랜드 이미지 2컷 -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 max-w-3xl mx-auto mb-12">
                         <div class="w-full aspect-[4/3] bg-gray-200 overflow-hidden flex items-center justify-center">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/nameplate.png" alt="화원 조경기술사사무소 명판" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<p class=text-gray-500>명판 이미지</p>';">
+                             <img width="1200" height="1200" loading="lazy" decoding="async" src="img/nameplate.webp" alt="화원 조경기술사사무소 명판" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<p class=text-gray-500>명판 이미지</p>';">
                         </div>
                         <div class="w-full aspect-[4/3] bg-gray-200 overflow-hidden flex items-center justify-center">
-                             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/nameplate2.png" alt="화원 조경기술사사무소 로고 사이니지" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<p class=text-gray-500>로고 이미지</p>';">
+                             <img width="1080" height="1080" loading="lazy" decoding="async" src="img/nameplate2.webp" alt="화원 조경기술사사무소 로고 사이니지" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = '<p class=text-gray-500>로고 이미지</p>';">
                         </div>
                     </div>
 
@@ -839,7 +863,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 py-8 border-t border-b border-stone-gray/15 text-center">
                             <div>
                                 <p class="text-xs tracking-widest text-peacock-green mb-2">전화</p>
-                                <p class="font-eng text-ink-black text-lg">02.6177.7365</p>
+                                <a href="tel:0261777365" class="font-eng text-ink-black text-lg hover:text-peacock-green">02.6177.7365</a>
                             </div>
                             <div>
                                 <p class="text-xs tracking-widest text-peacock-green mb-2">이메일</p>
@@ -861,8 +885,9 @@
                     <div class="max-w-4xl mx-auto mt-14">
                         <p class="text-xs tracking-widest text-peacock-green mb-4 text-center">오시는 길</p>
                         <div class="w-full bg-gray-100 flex justify-center overflow-hidden rounded-sm border border-stone-gray/15">
-                            <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/location.png" alt="화원 조경기술사사무소 위치도" class="w-full h-auto object-contain" onerror="this.parentElement.innerHTML = '<p class=text-gray-500 style=padding:3rem>위치도 준비 중</p>';">
+                            <img width="1600" height="1131" loading="lazy" decoding="async" src="img/location.webp" alt="화원 조경기술사사무소 위치도" class="w-full h-auto object-contain" onerror="this.parentElement.innerHTML = '<p class=text-gray-500 style=padding:3rem>위치도 준비 중</p>';">
                         </div>
+                        <div class="map-links"><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B8%88%EC%B2%9C%EA%B5%AC%20%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B82%EB%A1%9C%20135" target="_blank" rel="noopener noreferrer"><svg class="mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#0A4F44" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 12.500 3.500 14.500V28.500L11.500 25.500 20.500 28.500 28.500 25.500V11.500L23.500 13.300"/><path d="M11.500 20.500V25.500M20.500 20.500V28.500"/><path d="M16 21C15 17.500 9.800 14.500 9.800 9.300a6.200 6.200 0 0 1 12.400 0C22.200 14.500 17 17.500 16 21Z"/><circle cx="16" cy="9.300" r="1.900" fill="#0A4F44" stroke="none"/></svg>네이버 지도</a><a href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EA%B8%88%EC%B2%9C%EA%B5%AC%20%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B82%EB%A1%9C%20135" target="_blank" rel="noopener noreferrer"><svg class="mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#0A4F44" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 12.500 3.500 14.500V28.500L11.500 25.500 20.500 28.500 28.500 25.500V11.500L23.500 13.300"/><path d="M11.500 20.500V25.500M20.500 20.500V28.500"/><path d="M16 21C15 17.500 9.800 14.500 9.800 9.300a6.200 6.200 0 0 1 12.400 0C22.200 14.500 17 17.500 16 21Z"/><circle cx="16" cy="9.300" r="1.900" fill="#0A4F44" stroke="none"/></svg>카카오맵</a></div>
                     </div>
                 </div>
             </div>
@@ -871,7 +896,7 @@
 
     <footer class="bg-ink-black text-parchment-white">
         <div class="container mx-auto px-6 py-10 text-center">
-             <img src="https://raw.githubusercontent.com/hwawonassociates/hwawon-portfolio/main/hwacenter.png" alt="화원 조경기술사사무소 로고" class="h-36 md:h-48 mx-auto footer-logo object-contain" onerror="this.style.display='none';">
+             <img width="1200" height="465" loading="lazy" decoding="async" src="img/hwacenter.webp" alt="화원 조경기술사사무소 로고" class="h-36 md:h-48 mx-auto footer-logo object-contain" onerror="this.style.display='none';">
             <p class="mt-4 font-eng text-sm text-gray-400">HWAWON Associates · 공간을 장소로 만드는 조경기술사사무소</p>
             <p class="mt-2 text-xs text-gray-500">서울 금천구 가산디지털2로 135, 어반워크1차 3층 333호 (우)08504</p>
             <p class="font-eng mt-4 text-xs text-gray-500">&copy; 2026 HWAWON Associates. All rights reserved.</p>
@@ -924,7 +949,10 @@
 
             // --- 헤더 그림자 ---
             const header = document.getElementById('header');
+            const heroName = document.querySelector('#hero h1');
             window.addEventListener('scroll', () => {
+                header.classList.toggle('compact', window.scrollY > 40);
+                header.classList.toggle('past-name', heroName.getBoundingClientRect().bottom < header.offsetHeight);
                 if (window.scrollY > 10) header.classList.add('shadow-sm');
                 else header.classList.remove('shadow-sm');
             });
